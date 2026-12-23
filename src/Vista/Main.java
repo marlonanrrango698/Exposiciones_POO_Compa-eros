@@ -5,6 +5,7 @@
 package Vista;
 
 import Modelo.Circulo;
+import Modelo.Clinica;
 import Modelo.Rombo;
 
 /**
@@ -13,7 +14,7 @@ import Modelo.Rombo;
  */
 public class Main {
     public static void main(String[] args) {
-        Circulo cir = new Circulo(10);
+       /* Circulo cir = new Circulo(10);
         Rombo rom = new Rombo(9, 5, 4);
         
         System.out.println("RESULTADOS CIRCULO");
@@ -26,5 +27,20 @@ public class Main {
         System.out.println("RESULTADOS ROMBO");
         System.out.println("El Perimetro es: " + rom.calculOPerimetro());
         System.out.println("El Area es: " + rom.calculoArea());
+        */
+       
+        Clinica doc1 = new Clinica();
+        doc1.setNombreDoctor("Dra. Ana");
+        
+        Clinica doc2 = new Clinica();
+        doc2.setNombreDoctor("Dr. Juan");
+        
+        Clinica.registrarTurno();
+        Clinica.registrarTurno();
+        Clinica.registrarTurno();
+        Clinica.registrarTurno();
+        Clinica.registrarTurno();
+        
+        System.out.println("Turnos Totales en la Clinica: " + Clinica.getTurnosTotales());
     }
 }
