@@ -16,6 +16,6 @@ public class Contador {
     }
 
     public static int getTotalInstancias() {
-        return totalInstancias;
+        return totalInstancias;  // El Get es el metodo estatico ya que nos permitira consultar el valor de totalInstancias
     }    
 }

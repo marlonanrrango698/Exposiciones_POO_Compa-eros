@@ -7,6 +7,7 @@ package Vista;
 import Modelo.Circulo;
 import Modelo.Clinica;
 import Modelo.Contador;
+import Modelo.Conversor;
 import Modelo.Rombo;
 
 /**
@@ -45,11 +46,19 @@ public class Main {
         System.out.println("Turnos Totales en la Clinica: " + Clinica.getTurnosTotales());
         */
       
-        Contador c1 = new Contador();
+       /* Contador c1 = new Contador();
         Contador c2 = new Contador();
         Contador c3 = new Contador();
         
         System.out.println("Total de instancias creadas: " + Contador.getTotalInstancias());
+      */
       
+       double temp = Conversor.convertir(18.5);
+       
+       double distan = Conversor.convertir(1250.5," Kilometros");
+       
+        System.out.println("La conversion a °F es: " + temp); 
+       System.out.println("La conversion a Km es: " + distan);
+       
     }
 }
