@@ -31,10 +31,6 @@ public class Clinica {
     public static int getTurnosTotales() {
         return turnosTotales;
     }
-
-    public static void setTurnosTotales(int turnosTotales) {
-        Clinica.turnosTotales = turnosTotales;
-    }
     
     public static void registrarTurno(){
         turnosTotales ++;

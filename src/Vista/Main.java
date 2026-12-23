@@ -6,6 +6,7 @@ package Vista;
 
 import Modelo.Circulo;
 import Modelo.Clinica;
+import Modelo.Contador;
 import Modelo.Rombo;
 
 /**
@@ -29,7 +30,7 @@ public class Main {
         System.out.println("El Area es: " + rom.calculoArea());
         */
        
-        Clinica doc1 = new Clinica();
+      /*  Clinica doc1 = new Clinica();
         doc1.setNombreDoctor("Dra. Ana");
         
         Clinica doc2 = new Clinica();
@@ -42,5 +43,13 @@ public class Main {
         Clinica.registrarTurno();
         
         System.out.println("Turnos Totales en la Clinica: " + Clinica.getTurnosTotales());
+        */
+      
+        Contador c1 = new Contador();
+        Contador c2 = new Contador();
+        Contador c3 = new Contador();
+        
+        System.out.println("Total de instancias creadas: " + Contador.getTotalInstancias());
+      
     }
 }
