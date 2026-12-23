@@ -8,6 +8,7 @@ import Modelo.Circulo;
 import Modelo.Clinica;
 import Modelo.Contador;
 import Modelo.Conversor;
+import Modelo.Pedido;
 import Modelo.Rombo;
 
 /**
@@ -53,12 +54,21 @@ public class Main {
         System.out.println("Total de instancias creadas: " + Contador.getTotalInstancias());
       */
       
-       double temp = Conversor.convertir(18.5);
+       /*double temp = Conversor.convertir(18.5);
        
        double distan = Conversor.convertir(1250.5," Kilometros");
        
         System.out.println("La conversion a °F es: " + temp); 
        System.out.println("La conversion a Km es: " + distan);
+       */
        
+        Pedido pedid = new Pedido(100.0);
+        
+        double totalEstandar = Pedido.CalculadoraImpuestos.calcularTotal(pedid.getSubtotal());
+        
+        double totalEspecial = Pedido.CalculadoraImpuestos.calcularTotal(pedid.getSubtotal(), 0.12);
+        
+        System.out.println("Total con IVA 15%: " + totalEstandar);
+        System.out.println("Total con IVA 12%: " + totalEspecial);
     }
 }
