@@ -13,6 +13,9 @@ import Modelo.Rombo;
 import controlador.BibliotecaControlador;
 import java.util.List;
 import java.util.Scanner;
+import modelo.Animal_Nider;
+import modelo.Gato_Nider;
+import modelo.Perro_Nider;
 import modelo.agregacion.Computadora;
 import modelo.agregacion.Periferico;
 import modelo.asociacion.Cliente;
@@ -186,7 +189,7 @@ public class Main {
         // ========================================= EJERCICIO JEFFERSON PEREZ ============================================================
         // -------------------------- Ejemplo de Asociación ----------------------------------------------
         //Aqui estamos instanciando un cliente
-        Cliente c1 = new Cliente("Maria Torres");
+       /* Cliente c1 = new Cliente("Maria Torres");
 
         //Instanciar Pedido
         Pedido_Jefferson p1 = new Pedido_Jefferson(101, c1);
@@ -220,14 +223,27 @@ public class Main {
 
         ga.cacarear();
         System.out.println("Dosis vacuna Gallina: " + ga.calcularDosisVacuna() + " ml\n");
-        
+
         // -------------------------- Ejemplo de Dependencia ----------------------------------------------
         Impresora imp = new Impresora("Epson");
         Documento doc1 = new Documento("Informe_UML.pdf");
         Documento doc2 = new Documento("Facutra_1001.pdf");
-        
-        
+
         imp.imprimir(doc1);
         imp.imprimir(doc2);
+        */
+        
+               // ========================================= EJERCICIO NIDER YANEZ ============================================================
+
+         Animal_Nider [] animales = {
+            new Perro_Nider("Firulais"),
+            new Gato_Nider("Michi"),
+        };
+
+        for (Animal_Nider a : animales) {
+            a.presentarse();
+            a.hacerSonido();
+            System.out.println("-----");
+        }
     }
 }
