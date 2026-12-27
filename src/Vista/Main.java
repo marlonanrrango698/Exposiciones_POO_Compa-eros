@@ -13,6 +13,8 @@ import Modelo.Rombo;
 import controlador.BibliotecaControlador;
 import java.util.List;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import modelo.Animal_Nider;
 import modelo.Gato_Nider;
 import modelo.Perro_Nider;
@@ -26,6 +28,7 @@ import modelo.dependencia.Impresora;
 import modelo.herencia.Gallina;
 import modelo.herencia.Gato;
 import modelo.herencia.Perro;
+import validador.ValidadorEcuador;
 
 /**
  *
@@ -33,9 +36,8 @@ import modelo.herencia.Perro;
  */
 public class Main {
 
-    private static Scanner teclado = new Scanner(System.in);
-    private static BibliotecaControlador controlador = new BibliotecaControlador();
-
+    /*private static Scanner teclado = new Scanner(System.in);
+    private static BibliotecaControlador controlador = new BibliotecaControlador(); */
     public static void main(String[] args) {
         /* Circulo cir = new Circulo(10);
         Rombo rom = new Rombo(9, 5, 4);
@@ -189,7 +191,7 @@ public class Main {
         // ========================================= EJERCICIO JEFFERSON PEREZ ============================================================
         // -------------------------- Ejemplo de Asociación ----------------------------------------------
         //Aqui estamos instanciando un cliente
-       /* Cliente c1 = new Cliente("Maria Torres");
+        /* Cliente c1 = new Cliente("Maria Torres");
 
         //Instanciar Pedido
         Pedido_Jefferson p1 = new Pedido_Jefferson(101, c1);
@@ -231,19 +233,52 @@ public class Main {
 
         imp.imprimir(doc1);
         imp.imprimir(doc2);
-        */
-        
-               // ========================================= EJERCICIO NIDER YANEZ ============================================================
-
-         Animal_Nider [] animales = {
+         */
+        // ========================================= EJERCICIO NIDER YANEZ ============================================================
+        /*Animal_Nider[] animales = {
             new Perro_Nider("Firulais"),
-            new Gato_Nider("Michi"),
-        };
+            new Gato_Nider("Michi"),};
 
         for (Animal_Nider a : animales) {
             a.presentarse();
             a.hacerSonido();
             System.out.println("-----");
         }
+         */
+        // ========================================= EJERCICIO RONAL CUPICHAMBA ============================================================
+        Scanner scanner = new Scanner(System.in);
+        ValidadorEcuador validador = new ValidadorEcuador();
+
+        System.out.println("=== SISTEMA DE VALIDACIÓN DE DATOS ECUADOR ===");
+
+        // 1. Validación de teléfono celular
+        System.out.print("\nIngrese un número de celular (ej. 0991234567): ");
+        String celular = scanner.nextLine();
+        boolean celularValido = validador.validarCelular(celular);
+        System.out.println("Resultado celular: " + validador.obtenerEstado(celularValido));
+
+        // 2. Validación de cédula de identidad
+        System.out.print("\nIngrese un número de cédula (10 dígitos): ");
+        String cedula = scanner.nextLine();
+        boolean cedulaValida = validador.validarCedula(cedula);
+        System.out.println("Resultado cédula: " + validador.obtenerEstado(cedulaValida));
+
+        // 3. Extracción de correos desde un bloque de texto
+        String comunicado = "Para soporte técnico escriba a soporte@empresa.ec o "
+                + "contacte a la coordinación académica mediante coord.sistemas@universidad.edu.ec "
+                + "antes del viernes.";
+
+        System.out.println("\nTexto analizado:");
+        System.out.println("\"" + comunicado + "\"");
+
+        List<String> correos = validador.extraerCorreos(comunicado);
+        System.out.println("\nCorreos electrónicos extraídos (" + correos.size() + "):");
+        for (String correo : correos) {
+            System.out.println(" - " + correo);
+        }
+
+        scanner.close();
+
+
     }
 }
