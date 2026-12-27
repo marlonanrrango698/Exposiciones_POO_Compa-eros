@@ -246,7 +246,7 @@ public class Main {
         }
          */
         // ========================================= EJERCICIO RONAL CUPICHAMBA ============================================================
-        Scanner scanner = new Scanner(System.in);
+        /*Scanner scanner = new Scanner(System.in);
         ValidadorEcuador validador = new ValidadorEcuador();
 
         System.out.println("=== SISTEMA DE VALIDACIÓN DE DATOS ECUADOR ===");
@@ -277,8 +277,13 @@ public class Main {
             System.out.println(" - " + correo);
         }
 
-        scanner.close();
-
+        scanner.close();*/
+        // ========================================= EJERCICIO SILVIA PUPIALES ============================================================
+        System.out.println("1.- Borrar palabra repetida");
+        String texto1 = "La casa y la puerta";
+        Pattern regla1 = Pattern.compile("la");
+        Matcher buscador1 = regla1.matcher(texto1);
+        System.out.println(buscador1.replaceAll(""));
 
     }
 }
