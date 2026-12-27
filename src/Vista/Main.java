@@ -13,18 +13,28 @@ import Modelo.Rombo;
 import controlador.BibliotecaControlador;
 import java.util.List;
 import java.util.Scanner;
+import modelo.agregacion.Computadora;
+import modelo.agregacion.Periferico;
+import modelo.asociacion.Cliente;
+import modelo.asociacion.Pedido_Jefferson;
+import modelo.composicion.Factura;
+import modelo.dependencia.Documento;
+import modelo.dependencia.Impresora;
+import modelo.herencia.Gallina;
+import modelo.herencia.Gato;
+import modelo.herencia.Perro;
 
 /**
  *
  * @author User
  */
 public class Main {
-    
+
     private static Scanner teclado = new Scanner(System.in);
     private static BibliotecaControlador controlador = new BibliotecaControlador();
-    
+
     public static void main(String[] args) {
-       /* Circulo cir = new Circulo(10);
+        /* Circulo cir = new Circulo(10);
         Rombo rom = new Rombo(9, 5, 4);
         
         System.out.println("RESULTADOS CIRCULO");
@@ -37,9 +47,9 @@ public class Main {
         System.out.println("RESULTADOS ROMBO");
         System.out.println("El Perimetro es: " + rom.calculOPerimetro());
         System.out.println("El Area es: " + rom.calculoArea());
-        */
-       
-      /*  Clinica doc1 = new Clinica();
+         */
+
+ /*  Clinica doc1 = new Clinica();
         doc1.setNombreDoctor("Dra. Ana");
         
         Clinica doc2 = new Clinica();
@@ -52,24 +62,21 @@ public class Main {
         Clinica.registrarTurno();
         
         System.out.println("Turnos Totales en la Clinica: " + Clinica.getTurnosTotales());
-        */
-      
-       /* Contador c1 = new Contador();
+         */
+ /* Contador c1 = new Contador();
         Contador c2 = new Contador();
         Contador c3 = new Contador();
         
         System.out.println("Total de instancias creadas: " + Contador.getTotalInstancias());
-      */
-      
-       /*double temp = Conversor.convertir(18.5);
+         */
+ /*double temp = Conversor.convertir(18.5);
        
        double distan = Conversor.convertir(1250.5," Kilometros");
        
         System.out.println("La conversion a °F es: " + temp); 
        System.out.println("La conversion a Km es: " + distan);
-       */
-       
-       /* Pedido pedid = new Pedido(100.0);
+         */
+ /* Pedido pedid = new Pedido(100.0);
         
         double totalEstandar = Pedido.CalculadoraImpuestos.calcularTotal(pedid.getSubtotal());
         
@@ -77,22 +84,29 @@ public class Main {
         
         System.out.println("Total con IVA 15%: " + totalEstandar);
         System.out.println("Total con IVA 12%: " + totalEspecial);
-        */
-       
-       
-               int opcion;
+         */
+        // ========================================= EJERCICIO STEVEN RODRIGUEZ ============================================================
+        /*int opcion;
         do { // do-while: muestra el menú al menos una vez y repite hasta elegir 0
             mostrarMenu();
             opcion = leerEntero("Elige una opción: ");
             switch (opcion) { // elige qué hacer según el número (case 1 -> ... significa "si es 1, haz esto")
-                case 1 -> inscribirSocio();
-                case 2 -> agregarLibro();
-                case 3 -> mostrarLista(controlador.listarLibros(), "No hay libros todavía.");
-                case 4 -> pedirPrestamo();
-                case 5 -> renovarPrestamo();
-                case 6 -> verPrestamos();
-                case 0 -> System.out.println("Hasta luego.");
-                default -> System.out.println("Opción no válida.");
+                case 1 ->
+                    inscribirSocio();
+                case 2 ->
+                    agregarLibro();
+                case 3 ->
+                    mostrarLista(controlador.listarLibros(), "No hay libros todavía.");
+                case 4 ->
+                    pedirPrestamo();
+                case 5 ->
+                    renovarPrestamo();
+                case 6 ->
+                    verPrestamos();
+                case 0 ->
+                    System.out.println("Hasta luego.");
+                default ->
+                    System.out.println("Opción no válida.");
             }
         } while (opcion != 0);
     }
@@ -168,5 +182,52 @@ public class Main {
                 System.out.println("Escribe un número.");
             }
         }
+         */
+        // ========================================= EJERCICIO JEFFERSON PEREZ ============================================================
+        // -------------------------- Ejemplo de Asociación ----------------------------------------------
+        //Aqui estamos instanciando un cliente
+        Cliente c1 = new Cliente("Maria Torres");
+
+        //Instanciar Pedido
+        Pedido_Jefferson p1 = new Pedido_Jefferson(101, c1);
+
+        p1.mostrarPedido();
+
+        // -------------------------- Ejemplo de Agregación ----------------------------------------------
+        Periferico mouse = new Periferico("Mouse óptico");
+
+        Computadora pc = new Computadora("HP", mouse);
+
+        pc.setPeriferico(null);
+        pc.setPeriferico(mouse);
+        pc.mostrarEquipo();
+
+        // -------------------------- Ejemplo de Composición ----------------------------------------------
+        Factura factura = new Factura(1001, "Teclado", 25.50);
+
+        factura.mostrarFactura();
+
+        // -------------------------- Ejemplo de Herencia ----------------------------------------------
+        Perro p = new Perro("Labrador", true, "Firulais", 3, 12.0);
+        Gato g = new Gato("Blanco", true, "Michu", 2, 4.0);
+        Gallina ga = new Gallina(6, true, "Clotilde", 1, 2.0);
+
+        p.ladrar();
+        System.out.println("Dosis vacuna perro: " + p.calcularDosisVacuna() + " ml\n");
+
+        g.maullar();
+        System.out.println("Dosis vacuna gato: " + g.calcularDosisVacuna() + " ml\n");
+
+        ga.cacarear();
+        System.out.println("Dosis vacuna Gallina: " + ga.calcularDosisVacuna() + " ml\n");
+        
+        // -------------------------- Ejemplo de Dependencia ----------------------------------------------
+        Impresora imp = new Impresora("Epson");
+        Documento doc1 = new Documento("Informe_UML.pdf");
+        Documento doc2 = new Documento("Facutra_1001.pdf");
+        
+        
+        imp.imprimir(doc1);
+        imp.imprimir(doc2);
     }
 }
